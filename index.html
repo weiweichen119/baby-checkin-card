@@ -76,6 +76,7 @@ h2 .en{font-weight:600}
 .note{font-size:15px;color:var(--mute);margin:10px 0}
 .m{display:grid;grid-template-columns:3.2em 1fr 2em 5.4em;gap:8px;align-items:center;margin-top:8px}
 .m output{font-weight:700;font-size:18px;text-align:right;white-space:nowrap}
+button.mail{width:100%;font-weight:700}
 .sexs{display:flex;gap:8px}.sexs label{min-height:46px;flex:1}
 </style>
 </head>
@@ -116,6 +117,8 @@ h2 .en{font-weight:600}
  <div class="m"><label for="mw" data-t="wt">體重</label><input type="text" inputmode="decimal" id="mw" autocomplete="off"><span>kg</span><output id="ow"></output></div>
  <div class="m"><label for="mh" data-t="hc">頭圍</label><input type="text" inputmode="decimal" id="mh" autocomplete="off"><span>cm</span><output id="oh"></output></div>
  <p class="note" id="mnote" aria-live="polite"></p>
+ <button type="button" class="mail" id="mail" disabled data-t="mail">寄到信箱</button>
+ <p class="note" data-t="mailH">會打開手機的郵件 App，內容已寫好。收件人填自己的信箱，再按傳送。</p>
  <div class="acts"><button type="button" id="back" data-t="edit">修改資料</button><button type="button" class="add" data-t="add" hidden>＋ 再加一個孩子</button></div>
 </section>
 </main>
@@ -146,6 +149,7 @@ zh:{title:'健兒門診報到小卡',intro:'填好以後，把手機畫面給護
  cLate:'家長說之前漏打',cSelf:'家長想問',cChk:'兒童健檢',cChkP:'兒童健檢（照矯正年齡）',cChkA:'兒童健檢（照實際年齡）',visit:n=>`第 ${n} 次`,code:'代碼',chk0:'還沒到第 1 次',chkX:'已滿 7 歲，沒有兒童健檢',nextC:(n,d)=>`第 ${n} 次：${d} 起`,
  cElig:'公費疫苗和健檢的資格，請護理師確認。',cNote:'依生日推算，不知道實際打過哪些。請以兒童健康手冊的紀錄為準。',sep:'、',
  dose:n=>'第 '+n+' 劑',self:'（自費）',hR3:'三劑型才有',hREnd:d=>`所有劑次最晚 ${d} 前打完`,hRFree:'2027/1/1 起公費',hROld:'2026/6/1 前出生不在公費對象',hFlu:'每年 10 月起，公費打完為止',
+ mail:'寄到信箱',mailH:'會打開手機的郵件 App，內容已寫好。收件人填自己的信箱，再按傳送。',mailS:d=>`寶寶的量測紀錄 ${d}`,mailD:'量測日期',mailB:'出生日期',mailC:'百分位照矯正年齡算。',mailA:'百分位照實際年齡算。',colon:'：',par:x=>`（${x}）`,
  mAgain:'請再確認',mUnit:'體重單位是公斤，身長和頭圍是公分。',mDue:'還沒到預產期，暫時不算百分位。',mSex:'選男寶寶或女寶寶，就會顯示百分位。',mPR:c=>`百分位照${c?'矯正':'實際'}年齡算。PR30 表示 100 個同年齡寶寶裡，大約排在第 30 個（由小到大）。結果由醫師說明。`,
  V:['2 週–2 個月','2–4 個月','4–6 個月','6 個月–1 歲','1 歲–1 歲半','1 歲半–2 歲','2–3 歲','3–5 歲','5 歲–未滿 7 歲'],
  X:{hb:'B 型肝炎',p5:'五合一',pc:'13 價肺炎鏈球菌',ro:'輪狀病毒（口服）',bcg:'卡介苗',mmr:'麻疹腮腺炎德國麻疹',vz:'水痘',je:'日本腦炎',ha:'A 型肝炎',p4:'四合一（白喉破傷風百日咳小兒麻痺）',flu:'流感疫苗',s20:'20 價肺炎鏈球菌',smb:'B 型腦膜炎雙球菌',sev:'腸病毒 71 型',srsv:'RSV 單株抗體'}},
@@ -163,6 +167,7 @@ en:{title:'Well-baby check-in card',intro:'Fill this in, then show your phone to
  cLate:'Parent says missed earlier',cSelf:'Parent would like to ask about',cChk:'Well-child check-up',cChkP:'Well-child check-up (by corrected age)',cChkA:'Well-child check-up (by actual age)',visit:n=>`Check-up ${n}`,code:'Code',chk0:'Too early for check-up 1',chkX:'Age 7 or over, no more check-ups',nextC:(n,d)=>`Check-up ${n}: from ${d}`,
  cElig:'Nurse to confirm eligibility for free vaccines and check-ups.',cNote:'Worked out from the date of birth only. The Child Health Handbook shows what was actually given.',sep:', ',
  dose:n=>'dose '+n,self:' (self-paid)',hR3:'Only for the 3-dose brand',hREnd:d=>`All doses must be finished by ${d}`,hRFree:'Free from 2027/1/1',hROld:'Not free if born before 2026/6/1',hFlu:'From October each year, while free supplies last',
+ mail:'Send to my email',mailH:'This opens the mail app on your phone with the message already written. Enter your own email address, then tap Send.',mailS:d=>`Baby's measurements ${d}`,mailD:'Date measured',mailB:'Date of birth',mailC:'Percentiles use corrected age.',mailA:'Percentiles use actual age.',colon:': ',par:x=>` (${x})`,
  mAgain:'Check again',mUnit:'Weight is in kilograms. Length and head size are in centimeters.',mDue:'Percentiles are not shown before the due date.',mSex:'Choose boy or girl to see percentiles.',mPR:c=>`Percentiles use ${c?'corrected':'actual'} age. PR30 means about 30th from the smallest among 100 babies of the same age. The doctor will explain the results.`,
  V:['2 weeks–2 months','2–4 months','4–6 months','6–12 months','12–18 months','18–24 months','2–3 years','3–5 years','5 to under 7 years'],
  X:{hb:'Hepatitis B',p5:'5-in-1 (DTaP-Hib-IPV)',pc:'Pneumococcal PCV13',ro:'Rotavirus (oral)',bcg:'BCG',mmr:'MMR',vz:'Chickenpox (varicella)',je:'Japanese encephalitis',ha:'Hepatitis A',p4:'4-in-1 (DTaP-IPV)',flu:'Flu vaccine',s20:'Pneumococcal PCV20',smb:'Meningococcal B',sev:'Enterovirus 71',srsv:'RSV antibody'}}};
@@ -308,16 +313,27 @@ function card(){
  if(slf.length)h+=`<div class="sec o"><h2>${bi('cSelf')}</h2>${li(slf)}</div>`;
  h+=`${lang==='zh'?'':`<div class="sec o"><p class="big" style="font-size:18px">${bi('cElig')}</p></div>`}<p class="note">${bi('cNote')}</p>`;
  $('cardOut').innerHTML=h;meas()}
+let mailRows=[];
 function meas(){
+ mailRows=[];
  const g=R.gdays,sx=rad('sx');$('mlL').textContent=t(g/30.4375<24?'len':'ht');let any=0,odd=0;
  // 明顯不合理的數字（例如公克當公斤）先提醒，不算百分位
  for(const[k,i,o,a,b]of[['l','ml','ol',30,140],['w','mw','ow',1,60],['h','mh','oh',20,60]]){const x=parseFloat($(i).value.replace(',','.'));let q='';
-  if(x>0){any=1;if(x<a||x>b){q=t('mAgain');odd=1}else if(sx)q=pr(sx,k,g,x)}$(o).textContent=q}
+  if(x>0){any=1;if(x<a||x>b){q=t('mAgain');odd=1}else{if(sx)q=pr(sx,k,g,x);mailRows.push([k,x,q])}}$(o).textContent=q}
  $('mnote').textContent=!any?'':odd?t('mUnit'):g<0?t('mDue'):!sx?t('mSex'):t('mPR',R.useC);
+ $('mail').disabled=!mailRows.length||!!odd;
  save()}
+// 寄到信箱：只打開家長自己的郵件 App，網頁不寄信、不經過伺服器。收件人留空，由家長填
+function mailto(){
+ const r=R,row=(a,b)=>a+t('colon')+b,nm={l:$('mlL').textContent,w:t('wt'),h:t('hc')},ag=a=>ageP(lang,a).join(' ');
+ const b=[row(t('mailD'),ds(r.now)),row(t('mailB'),ds(r.b)),row(t('act'),ag(r.act)),...(r.useC&&r.cor?[row(t('cor'),ag(r.cor))]:[]),'',
+  ...mailRows.map(([k,x,q])=>row(nm[k],`${x} ${k==='w'?'kg':'cm'}${q?t('par',q):''}`)),
+  ...(mailRows.some(m=>m[2])?['',t(r.useC?'mailC':'mailA')]:[])];
+ return`mailto:?subject=${encodeURIComponent(t('mailS',ds(r.now)))}&body=${encodeURIComponent(b.join('\r\n'))}`}
 function show(v,top){view=v==='card'&&R?'card':'form';$('form').hidden=view!=='form';$('card').hidden=view!=='card';if(view==='card')card();if(top)scrollTo(0,0);save()}
 $('form').addEventListener('input',e=>{const v=e.target.dataset.v;if(v){tick[v]=e.target.checked;save()}else{tick={};form()}});
 $('card').addEventListener('input',meas);
+$('mail').addEventListener('click',()=>{location.href=mailto()});
 $('go').addEventListener('click',()=>show('card',1));$('back').addEventListener('click',()=>show('form',1));
 $('kids').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&+b.dataset.k!==cur){save();open(+b.dataset.k,1)}});
 document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{save();kids.push(blank());open(kids.length-1,1)}));
@@ -333,7 +349,7 @@ $('mine').addEventListener('click',()=>{load();open(cur,1)});
 // 隔天再打開同一頁，年齡要重算
 let opened=+today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&+today()!==opened){opened=+today();open(cur)}});
 load();open(cur);
-self.__calc=calc;self.__pr=pr;
+self.__calc=calc;self.__pr=pr;self.__mailto=mailto;
 }
 </script>
 </body>
